@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>பாண்டியன் மெஸ் | Pandian Mess</title>
+  <style>
+/* =============================================
+   பாண்டியன் மெஸ் — Pandian Mess | style.css
+   Warm restaurant theme: Red / Brown / Orange
+   ============================================= */
+
+/* ---- RESET & BASE ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --red: #c0392b;
+  --red-dark: #922b21;
+  --red-light: #e74c3c;
+  --orange: #e67e22;
+  --orange-light: #f39c12;
+  --brown: #6e2c00;
+  --brown-light: #a04000;
+  --cream: #fdf6ec;
+  --cream-dark: #faebd7;
+  --text-dark: #2c1810;
+  --text-mid: #5a2d0c;
+  --text-light: #8b4513;
+  --white: #ffffff;
+  --shadow: 0 4px 20px rgba(192,57,43,0.15);
+  --shadow-deep: 0 8px 40px rgba(192,57,43,0.25);
+  --radius: 12px;
+  --radius-lg: 20px;
+  --transition: all 0.3s ease;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans Tamil', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ---- HEADER ---- */
+.site-header {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: linear-gradient(135deg, var(--red-dark), var(--brown));
+  box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+.header-inner {
+  max-width: 1200px; margin: 0 auto;
+  padding: 0 1.5rem;
+  height: 70px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo-area { display: flex; align-items: center; gap: 0.75rem; }
+.logo-flame { font-size: 2rem; animation: flicker 1.5s infinite alternate; }
+@keyframes flicker {
+  0% { transform: scale(1) rotate(-2deg); }
+  100% { transform: scale(1.1) rotate(2deg); }
+}
+.hotel-name-ta {
+  font-family: 'Noto Sans Tamil', sans-serif;
+  font-size: 1.3rem; font-weight: 700;
+  color: var(--orange-light);
+  line-height: 1.2;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
+}
+.hotel-name-en {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.55rem; letter-spacing: 0.15em;
+  color: rgba(255,255,255,0.75);
+}
+.nav-links { display: flex; gap: 0.5rem; align-items: center; }
+.nav-link {
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  transition: var(--transition);
+  position: relative;
+}
+.nav-link:hover, .nav-link.active {
+  background: var(--orange);
+  color: white;
+}
+.cart-badge {
+  background: var(--orange-light);
+  color: var(--brown);
+  font-size: 0.7rem; font-weight: 700;
+  border-radius: 50%;
+  width: 18px; height: 18px;
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.hamburger {
+  display: none;
+  background: none; border: none;
+  color: white; font-size: 1.5rem;
+  cursor: pointer;
+}
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  background: var(--red-dark);
+  padding: 0.5rem 0;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  color: white; text-decoration: none;
+  padding: 0.75rem 1.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  transition: var(--transition);
+}
+.mobile-menu a:hover { background: var(--orange); }
+
+/* ---- PAGE SYSTEM ---- */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ---- HERO ---- */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  padding-top: 70px;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=1400&q=80');
+  background-size: cover; background-position: center;
+  transform: scale(1.05);
+  animation: heroZoom 10s ease infinite alternate;
+}
+@keyframes heroZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg,
+    rgba(110,44,0,0.85) 0%,
+    rgba(192,57,43,0.75) 50%,
+    rgba(0,0,0,0.7) 100%);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  text-align: center;
+  padding: 2rem;
+  max-width: 700px;
+  animation: fadeUp 1s ease;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-tagline {
+  color: var(--orange-light);
+  font-size: 0.9rem; letter-spacing: 0.2em;
+  text-transform: uppercase; margin-bottom: 1rem;
+}
+.hero-title-ta {
+  font-family: 'Noto Sans Tamil', sans-serif;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  font-weight: 700;
+  color: var(--orange-light);
+  text-shadow: 3px 3px 20px rgba(0,0,0,0.6);
+  line-height: 1.1;
+  margin-bottom: 0.3rem;
+}
+.hero-title-en {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(0.8rem, 2.5vw, 1.4rem);
+  color: rgba(255,255,255,0.8);
+  letter-spacing: 0.3em;
+  margin-bottom: 1.2rem;
+}
+.hero-sub {
+  color: rgba(255,255,255,0.9);
+  font-size: 1rem; line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+.hero-badges {
+  display: flex; gap: 0.75rem; flex-wrap: wrap;
+  justify-content: center; margin-bottom: 2rem;
+}
+.hero-badges span {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: white;
+  padding: 0.35rem 0.9rem; border-radius: 20px;
+  font-size: 0.82rem; backdrop-filter: blur(4px);
+}
+.hero-scroll-indicator {
+  position: absolute; bottom: 2rem; left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255,255,255,0.6);
+  font-size: 1.5rem;
+  animation: bounce 2s infinite;
+  cursor: pointer;
+}
+@keyframes bounce {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ---- BUTTONS ---- */
+.btn-primary {
+  background: linear-gradient(135deg, var(--red), var(--orange));
+  color: white; border: none;
+  padding: 0.85rem 2.2rem; border-radius: 30px;
+  font-size: 1rem; font-weight: 600;
+  cursor: pointer; transition: var(--transition);
+  box-shadow: 0 4px 15px rgba(192,57,43,0.4);
+  font-family: 'Noto Sans Tamil', sans-serif;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(192,57,43,0.5);
+  background: linear-gradient(135deg, var(--red-light), var(--orange-light));
+}
+.btn-outline {
+  background: transparent;
+  color: var(--red); border: 2px solid var(--red);
+  padding: 0.8rem 2rem; border-radius: 30px;
+  font-size: 1rem; font-weight: 600;
+  cursor: pointer; transition: var(--transition);
+  font-family: 'Noto Sans Tamil', sans-serif;
+}
+.btn-outline:hover { background: var(--red); color: white; }
+.btn-danger {
+  background: linear-gradient(135deg, #7b241c, #c0392b);
+  color: white; border: none;
+  padding: 0.85rem 2rem; border-radius: 30px;
+  font-size: 0.95rem; font-weight: 600;
+  cursor: pointer; transition: var(--transition);
+  font-family: 'Noto Sans Tamil', sans-serif;
+}
+.btn-danger:hover { background: linear-gradient(135deg, #c0392b, #e74c3c); }
+
+/* ---- SECTIONS ---- */
+.features-section, .popular-section {
+  max-width: 1200px; margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+.section-title {
+  text-align: center;
+  font-family: 'Yatra One', cursive;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  color: var(--red-dark);
+  margin-bottom: 2.5rem;
+  position: relative;
+}
+.section-title::after {
+  content: '';
+  display: block;
+  width: 60px; height: 4px;
+  background: linear-gradient(to right, var(--red), var(--orange));
+  border-radius: 2px;
+  margin: 0.6rem auto 0;
+}
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+.feature-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  border-top: 4px solid var(--orange);
+}
+.feature-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-deep); }
+.feat-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+.feature-card h3 { color: var(--red-dark); font-size: 1.1rem; margin-bottom: 0.5rem; }
+.feature-card p { color: var(--text-mid); font-size: 0.9rem; line-height: 1.6; }
+
+.popular-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem; margin-bottom: 2.5rem;
+}
+.popular-card {
+  border-radius: var(--radius-lg); overflow: hidden;
+  box-shadow: var(--shadow);
+  cursor: pointer; transition: var(--transition);
+  position: relative;
+}
+.popular-card:hover { transform: translateY(-5px) scale(1.01); box-shadow: var(--shadow-deep); }
+.popular-card img { width: 100%; height: 200px; object-fit: cover; display: block; }
+.popular-info {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(110,44,0,0.9));
+  padding: 2rem 1rem 1rem;
+  color: white;
+}
+.popular-info h4 { font-size: 1.1rem; font-weight: 700; }
+.popular-info span { font-size: 0.8rem; opacity: 0.85; }
+.popular-section { text-align: center; }
+
+/* ---- PAGE HERO ---- */
+.page-hero {
+  background: linear-gradient(135deg, var(--red-dark), var(--brown));
+  color: white; text-align: center;
+  padding: 5rem 1.5rem 3rem;
+  margin-top: 70px;
+}
+.page-hero h2 {
+  font-family: 'Yatra One', cursive;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  margin-bottom: 0.5rem;
+}
+.page-hero p { opacity: 0.8; font-size: 1rem; }
+
+/* ---- MENU ---- */
+.menu-container {
+  max-width: 1200px; margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+  display: flex; flex-direction: column; gap: 3rem;
+}
+.menu-category {}
+.cat-header {
+  display: flex; align-items: center; gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.5rem;
+  background: linear-gradient(135deg, var(--red-dark), var(--brown-light));
+  border-radius: var(--radius);
+  color: white;
+}
+.cat-icon { font-size: 2rem; }
+.cat-header h3 {
+  font-family: 'Yatra One', cursive;
+  font-size: 1.3rem; margin-bottom: 0.1rem;
+}
+.cat-header p { opacity: 0.8; font-size: 0.85rem; }
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.2rem;
+}
+
+/* Food Item Card */
+.food-card {
+  background: white;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  border: 1px solid rgba(192,57,43,0.1);
+}
+.food-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-deep); }
+.food-card-img {
+  width: 100%; height: 160px; object-fit: cover;
+  display: block;
+}
+.food-card-body { padding: 0.9rem 1rem; }
+.food-name-ta {
+  font-size: 1rem; font-weight: 700;
+  color: var(--text-dark); margin-bottom: 0.1rem;
+}
+.food-name-en { font-size: 0.78rem; color: var(--text-light); margin-bottom: 0.6rem; }
+.food-card-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.6rem 1rem 0.8rem;
+  border-top: 1px solid #f0e0d6;
+}
+.food-price {
+  font-weight: 700; font-size: 1rem;
+  color: var(--red-dark);
+}
+.add-btn {
+  background: linear-gradient(135deg, var(--red), var(--orange));
+  color: white; border: none;
+  padding: 0.35rem 0.9rem; border-radius: 20px;
+  font-size: 0.82rem; font-weight: 600;
+  cursor: pointer; transition: var(--transition);
+  font-family: 'Noto Sans Tamil', sans-serif;
+}
+.add-btn:hover { background: linear-gradient(135deg, var(--red-light), var(--orange-light)); transform: scale(1.05); }
+.add-btn.added {
+  background: linear-gradient(135deg, #27ae60, #2ecc71);
+}
+
+/* ---- CART ---- */
+.cart-container {
+  max-width: 900px; margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+.cart-empty {
+  text-align: center; padding: 4rem 2rem;
+  background: white; border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.empty-icon { font-size: 4rem; margin-bottom: 1rem; }
+.cart-empty h3 { color: var(--red-dark); font-size: 1.4rem; margin-bottom: 0.5rem; }
+.cart-empty p { color: var(--text-mid); margin-bottom: 1.5rem; }
+.cart-table {
+  width: 100%; border-collapse: collapse;
+  background: white; border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow); margin-bottom: 1.5rem;
+}
+.cart-table th {
+  background: linear-gradient(135deg, var(--red-dark), var(--brown));
+  color: white; padding: 0.9rem 1rem; text-align: left;
+  font-size: 0.9rem;
+}
+.cart-table td {
+  padding: 0.8rem 1rem; border-bottom: 1px solid #f5e6dc;
+  vertical-align: middle;
+}
+.cart-table tr:last-child td { border-bottom: none; }
+.cart-table tr:nth-child(even) td { background: #fdf3ec; }
+.qty-controls {
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.qty-btn {
+  width: 28px; height: 28px;
+  background: var(--red); color: white;
+  border: none; border-radius: 50%;
+  font-size: 1rem; font-weight: 700;
+  cursor: pointer; transition: var(--transition);
+  display: flex; align-items: center; justify-content: center;
+}
+.qty-btn:hover { background: var(--red-light); transform: scale(1.1); }
+.qty-value { font-weight: 700; min-width: 24px; text-align: center; }
+.remove-btn {
+  background: none; border: none;
+  color: var(--red); font-size: 1.2rem;
+  cursor: pointer; transition: var(--transition);
+}
+.remove-btn:hover { color: var(--red-dark); transform: scale(1.2); }
+.cart-summary {
+  background: white; border-radius: var(--radius);
+  padding: 1.5rem; box-shadow: var(--shadow);
+  max-width: 350px; margin-left: auto; margin-bottom: 1.5rem;
+}
+.summary-row {
+  display: flex; justify-content: space-between;
+  padding: 0.5rem 0; font-size: 0.95rem;
+  border-bottom: 1px dashed #e0c8b8;
+  color: var(--text-mid);
+}
+.summary-row.total-row {
+  font-size: 1.2rem; font-weight: 700;
+  color: var(--red-dark); border-bottom: none;
+  margin-top: 0.3rem; padding-top: 0.8rem;
+}
+.cart-actions {
+  display: flex; gap: 1rem; flex-wrap: wrap; justify-content: flex-end;
+}
+
+/* ---- BILL ---- */
+.bill-container {
+  max-width: 700px; margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+.bill-paper {
+  background: white;
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-deep);
+  font-family: 'Courier New', monospace;
+  border: 2px dashed var(--orange);
+  position: relative;
+}
+.bill-paper::before {
+  content: '';
+  position: absolute; top: 8px; left: 8px; right: 8px; bottom: 8px;
+  border: 1px solid rgba(192,57,43,0.15);
+  border-radius: var(--radius);
+  pointer-events: none;
+}
+.bill-header { text-align: center; margin-bottom: 1rem; }
+.bill-header h2 {
+  font-family: 'Noto Sans Tamil', sans-serif;
+  font-size: 1.8rem; font-weight: 700;
+  color: var(--red-dark);
+}
+.bill-sub {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.75rem; letter-spacing: 0.15em;
+  color: var(--text-mid);
+}
+.bill-header p { font-size: 0.82rem; color: var(--text-mid); line-height: 1.7; }
+.bill-divider {
+  border: none; border-top: 2px dashed var(--orange);
+  margin: 1rem 0;
+}
+.bill-divider.thin { border-top-width: 1px; }
+.bill-meta { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--text-mid); }
+.bill-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.bill-table th {
+  text-align: left; padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid var(--orange);
+  color: var(--red-dark); font-size: 0.82rem;
+}
+.bill-table td { padding: 0.4rem 0.5rem; color: var(--text-dark); }
+.bill-table td:nth-child(2),
+.bill-table td:nth-child(3),
+.bill-table td:nth-child(4) { text-align: right; }
+.bill-table th:nth-child(2),
+.bill-table th:nth-child(3),
+.bill-table th:nth-child(4) { text-align: right; }
+.bill-totals { padding: 0.5rem 0; }
+.bill-total-row {
+  display: flex; justify-content: space-between;
+  padding: 0.3rem 0; font-size: 0.9rem; color: var(--text-mid);
+}
+.bill-total-row.grand {
+  font-size: 1.15rem; font-weight: 700; color: var(--red-dark);
+}
+.bill-footer { text-align: center; font-family: 'Noto Sans Tamil', sans-serif; }
+.bill-footer p { font-size: 0.85rem; color: var(--text-mid); line-height: 1.8; }
+.bill-actions {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  justify-content: center; margin-top: 1.5rem;
+}
+
+/* ---- FOOTER ---- */
+.site-footer {
+  background: linear-gradient(135deg, var(--brown), #1a0a00);
+  color: rgba(255,255,255,0.8);
+  padding: 3rem 1.5rem 0;
+}
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; gap: 3rem; flex-wrap: wrap; justify-content: space-between;
+  padding-bottom: 2rem;
+}
+.footer-brand h3 {
+  font-family: 'Yatra One', cursive;
+  color: var(--orange-light); font-size: 1.4rem; margin-bottom: 0.3rem;
+}
+.footer-info p { line-height: 2; font-size: 0.9rem; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  text-align: center; padding: 1rem;
+  font-size: 0.82rem; color: rgba(255,255,255,0.5);
+}
+
+/* ---- TOAST ---- */
+.toast {
+  position: fixed; bottom: 2rem; right: 1.5rem;
+  background: linear-gradient(135deg, var(--red-dark), var(--brown));
+  color: white; padding: 0.8rem 1.5rem;
+  border-radius: 30px; font-size: 0.9rem; font-weight: 600;
+  z-index: 9999; transform: translateY(100px); opacity: 0;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  max-width: 280px;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: block; }
+  .hero-content { padding: 1.5rem; }
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+  .popular-grid { grid-template-columns: 1fr; max-width: 380px; margin: 0 auto 2rem; }
+  .cart-table { font-size: 0.82rem; }
+  .cart-table th, .cart-table td { padding: 0.6rem 0.5rem; }
+  .footer-inner { flex-direction: column; gap: 1.5rem; }
+  .bill-paper { padding: 1.5rem; }
+  .cart-actions, .bill-actions { justify-content: center; }
+}
+@media (max-width: 480px) {
+  .features-grid { grid-template-columns: 1fr; }
+  .items-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Print styles */
+@media print {
+  .site-header, .site-footer, .bill-actions, .page-hero, .toast { display: none !important; }
+  #page-bill { display: block !important; }
+  .bill-paper {
+    border: 2px dashed #888; box-shadow: none;
+    max-width: 100%; margin: 0;
+  }
+}
+
+</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Noto+Sans+Tamil:wght@400;600;700&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo-area">
+      <span class="logo-flame">🔥</span>
+      <div class="logo-text">
+        <h1 class="hotel-name-ta">பாண்டியன் மெஸ்</h1>
+        <p class="hotel-name-en">PANDIAN MESS</p>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#home" class="nav-link active" onclick="showPage('home')">Home</a>
+      <a href="#menu" class="nav-link" onclick="showPage('menu')">Menu</a>
+      <a href="#cart" class="nav-link" onclick="showPage('cart')">
+        Cart <span class="cart-badge" id="cartBadge">0</span>
+      </a>
+      <a href="#bill" class="nav-link" onclick="showPage('bill')">Bill</a>
+    </nav>
+    <button class="hamburger" onclick="toggleMobileMenu()">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#" onclick="showPage('home');toggleMobileMenu()">🏠 Home</a>
+    <a href="#" onclick="showPage('menu');toggleMobileMenu()">🍽️ Menu</a>
+    <a href="#" onclick="showPage('cart');toggleMobileMenu()">🛒 Cart (<span id="cartBadgeMob">0</span>)</a>
+    <a href="#" onclick="showPage('bill');toggleMobileMenu()">🧾 Bill</a>
+  </div>
+</header>
+
+<!-- ===== HOME PAGE ===== -->
+<section id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-tagline">— Authentic South Indian Non-Veg —</p>
+      <h2 class="hero-title-ta">பாண்டியன் மெஸ்</h2>
+      <h3 class="hero-title-en">PANDIAN MESS</h3>
+      <p class="hero-sub">சுவையான உணவு, உண்மையான அன்பு<br><em>Delicious Food, Genuine Love</em></p>
+      <div class="hero-badges">
+        <span>🍗 Non-Veg Specialist</span>
+        <span>🔥 Fresh Daily</span>
+        <span>❤️ Est. 2005</span>
+      </div>
+      <button class="btn-primary" onclick="showPage('menu')">View Full Menu →</button>
+    </div>
+    <div class="hero-scroll-indicator">↓</div>
+  </div>
+
+  <!-- FEATURES -->
+  <section class="features-section">
+    <h2 class="section-title">Why Choose Us?</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feat-icon">🌶️</div>
+        <h3>Authentic Spices</h3>
+        <p>Traditional Madurai-style recipes with hand-ground masalas</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">🐓</div>
+        <h3>Fresh Every Day</h3>
+        <p>Naatu Kozhi (country chicken) sourced fresh from local farms</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">🍽️</div>
+        <h3>Tiffin & Meals</h3>
+        <p>Parotta, kothu, rice meals — all day South Indian comfort food</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">❤️</div>
+        <h3>Home-Style Taste</h3>
+        <p>Cooked with love, served with warmth — just like home</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- POPULAR ITEMS PREVIEW -->
+  <section class="popular-section">
+    <h2 class="section-title">Popular Picks</h2>
+    <div class="popular-grid">
+      <div class="popular-card" onclick="showPage('menu')">
+        <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80" alt="Parotta" />
+        <div class="popular-info">
+          <h4>பரோட்டா</h4>
+          <span>Parotta</span>
+        </div>
+      </div>
+      <div class="popular-card" onclick="showPage('menu')">
+        <img src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=400&q=80" alt="Chicken Curry" />
+        <div class="popular-info">
+          <h4>சிக்கன் குழம்பு</h4>
+          <span>Chicken Curry</span>
+        </div>
+      </div>
+      <div class="popular-card" onclick="showPage('menu')">
+        <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=400&q=80" alt="Kothu Parotta" />
+        <div class="popular-info">
+          <h4>கொத்து பரோட்டா</h4>
+          <span>Kothu Parotta</span>
+        </div>
+      </div>
+    </div>
+    <button class="btn-outline" onclick="showPage('menu')">Browse Full Menu</button>
+  </section>
+</section>
+
+<!-- ===== MENU PAGE ===== -->
+<section id="page-menu" class="page">
+  <div class="page-hero">
+    <h2>Our Menu / எங்கள் மெனு</h2>
+    <p>Fresh, Authentic, Delicious</p>
+  </div>
+
+  <div class="menu-container">
+
+    <!-- CATEGORY: TIFFIN -->
+    <div class="menu-category">
+      <div class="cat-header">
+        <span class="cat-icon">🍽️</span>
+        <div>
+          <h3>டிபன் — Tiffin</h3>
+          <p>Evening &amp; Dinner Specials</p>
+        </div>
+      </div>
+      <div class="items-grid" id="tiffin-grid"></div>
+    </div>
+
+    <!-- CATEGORY: GRAVY -->
+    <div class="menu-category">
+      <div class="cat-header">
+        <span class="cat-icon">🍲</span>
+        <div>
+          <h3>Non-Veg Gravy / குழம்பு</h3>
+          <p>Rich, aromatic gravies</p>
+        </div>
+      </div>
+      <div class="items-grid" id="gravy-grid"></div>
+    </div>
+
+    <!-- CATEGORY: FRY -->
+    <div class="menu-category">
+      <div class="cat-header">
+        <span class="cat-icon">🔥</span>
+        <div>
+          <h3>Non-Veg Fry / வருவல்</h3>
+          <p>Crispy &amp; Spicy Fry Specials</p>
+        </div>
+      </div>
+      <div class="items-grid" id="fry-grid"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== CART PAGE ===== -->
+<section id="page-cart" class="page">
+  <div class="page-hero">
+    <h2>🛒 Your Cart</h2>
+    <p>Review your selected items</p>
+  </div>
+  <div class="cart-container">
+    <div id="cartEmpty" class="cart-empty">
+      <div class="empty-icon">🍽️</div>
+      <h3>Your cart is empty!</h3>
+      <p>Go to the menu and add some delicious items.</p>
+      <button class="btn-primary" onclick="showPage('menu')">Browse Menu</button>
+    </div>
+    <div id="cartItems" style="display:none">
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th>Total</th>
+            <th>Remove</th>
+          </tr>
+        </thead>
+        <tbody id="cartTableBody"></tbody>
+      </table>
+      <div class="cart-summary">
+        <div class="summary-row"><span>Subtotal:</span><span id="cartSubtotal">₹0</span></div>
+        <div class="summary-row"><span>GST (5%):</span><span id="cartGST">₹0</span></div>
+        <div class="summary-row total-row"><span>Total:</span><span id="cartTotal">₹0</span></div>
+      </div>
+      <div class="cart-actions">
+        <button class="btn-danger" onclick="clearCart()">🗑️ Clear Cart</button>
+        <button class="btn-primary" onclick="showPage('bill')">🧾 Generate Bill</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BILL PAGE ===== -->
+<section id="page-bill" class="page">
+  <div class="page-hero">
+    <h2>🧾 Bill / பில்</h2>
+    <p>Your final invoice</p>
+  </div>
+  <div class="bill-container">
+    <div id="billEmpty" class="cart-empty">
+      <div class="empty-icon">🧾</div>
+      <h3>No items in cart!</h3>
+      <p>Please add items to cart first.</p>
+      <button class="btn-primary" onclick="showPage('menu')">Browse Menu</button>
+    </div>
+    <div id="billContent" style="display:none">
+      <div class="bill-paper" id="billPaper">
+        <div class="bill-header">
+          <h2>பாண்டியன் மெஸ்</h2>
+          <p class="bill-sub">PANDIAN MESS</p>
+          <p>Authentic South Indian Non-Veg Restaurant</p>
+          <p>📞 +91 98765 43210 | Erode, Tamil Nadu</p>
+          <div class="bill-divider"></div>
+          <div class="bill-meta">
+            <span id="billDate"></span>
+            <span id="billTime"></span>
+          </div>
+          <div class="bill-divider"></div>
+        </div>
+        <table class="bill-table">
+          <thead>
+            <tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr>
+          </thead>
+          <tbody id="billTableBody"></tbody>
+        </table>
+        <div class="bill-divider"></div>
+        <div class="bill-totals">
+          <div class="bill-total-row"><span>Subtotal</span><span id="billSubtotal"></span></div>
+          <div class="bill-total-row"><span>GST (5%)</span><span id="billGST"></span></div>
+          <div class="bill-divider thin"></div>
+          <div class="bill-total-row grand"><span>GRAND TOTAL</span><span id="billGrand"></span></div>
+        </div>
+        <div class="bill-divider"></div>
+        <div class="bill-footer">
+          <p>🙏 நன்றி! வாருங்கள்!</p>
+          <p>Thank you! Please Visit Again!</p>
+          <p>*Food prepared fresh daily with love ❤️*</p>
+        </div>
+      </div>
+      <div class="bill-actions">
+        <button class="btn-outline" onclick="showPage('menu')">← Back to Menu</button>
+        <button class="btn-primary" onclick="printBill()">🖨️ Print Bill</button>
+        <button class="btn-danger" onclick="clearCart(); showPage('home')">✅ Done / Clear</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h3>பாண்டியன் மெஸ்</h3>
+      <p>Pandian Mess — Erode, Tamil Nadu</p>
+    </div>
+    <div class="footer-info">
+      <p>📞 +91 98765 43210</p>
+      <p>⏰ Open: 6:00 PM – 11:00 PM</p>
+      <p>📍 Erode, Tamil Nadu</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 பாண்டியன் மெஸ் | Made with ❤️ in Tamil Nadu</p>
+  </div>
+</footer>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast"></div>
+
+<script>
+/**
+ * பாண்டியன் மெஸ் — Pandian Mess | script.js
+ * Cart system, menu rendering, billing, localStorage
+ */
+
+// =============================================
+// MENU DATA — All items with Tamil & English
+// =============================================
+const menuData = {
+  tiffin: [
+    { id: 't1', ta: 'பரோட்டா', en: 'Parotta', price: 15, img: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80' },
+    { id: 't2', ta: 'வீச்சு பரோட்டா', en: 'Veechu Parotta', price: 18, img: 'https://images.unsplash.com/photo-1574484284002-952d92456975?w=400&q=80' },
+    { id: 't3', ta: 'கொத்து பரோட்டா', en: 'Kothu Parotta', price: 70, img: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=400&q=80' },
+    { id: 't4', ta: 'சில்லி பரோட்டா', en: 'Chilli Parotta', price: 80, img: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=400&q=80' },
+    { id: 't5', ta: 'சப்பாத்தி', en: 'Chapati', price: 12, img: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=400&q=80' },
+    { id: 't6', ta: 'நூடுல்ஸ்', en: 'Noodles', price: 65, img: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&q=80' },
+    { id: 't7', ta: 'ஃப்ரைட் ரைஸ்', en: 'Fried Rice', price: 70, img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400&q=80' },
+  ],
+  gravy: [
+    { id: 'g1', ta: 'சிக்கன் குழம்பு', en: 'Chicken Curry', price: 120, img: 'https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=400&q=80' },
+    { id: 'g2', ta: 'மட்டன் குழம்பு', en: 'Mutton Curry', price: 160, img: 'https://images.unsplash.com/photo-1545247181-516773cae754?w=400&q=80' },
+    { id: 'g3', ta: 'நாட்டுக் கோழி குழம்பு', en: 'Country Chicken Curry', price: 150, img: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=400&q=80' },
+    { id: 'g4', ta: 'மீன் குழம்பு', en: 'Fish Curry', price: 130, img: 'https://images.unsplash.com/photo-1574500873202-c8eeefce0f4e?w=400&q=80' },
+    { id: 'g5', ta: 'சிக்கன் சால்னா', en: 'Chicken Salna', price: 110, img: 'https://images.unsplash.com/photo-1548943487-a2e4e43b4853?w=400&q=80' },
+  ],
+  fry: [
+    { id: 'f1', ta: 'சிக்கன் வருவல்', en: 'Chicken Fry', price: 140, img: 'https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=400&q=80' },
+    { id: 'f2', ta: 'மட்டன் வருவல்', en: 'Mutton Fry', price: 180, img: 'https://images.unsplash.com/photo-1610057099431-d73a1c9d2f2f?w=400&q=80' },
+    { id: 'f3', ta: 'நாட்டுக் கோழி வருவல்', en: 'Country Chicken Fry', price: 170, img: 'https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=400&q=80' },
+    { id: 'f4', ta: 'மீன் வறுவல்', en: 'Fish Fry', price: 150, img: 'https://images.unsplash.com/photo-1559847844-5315695dadae?w=400&q=80' },
+    { id: 'f5', ta: 'கல்லீரல் வருவல்', en: 'Liver Fry', price: 130, img: 'https://images.unsplash.com/photo-1574484284002-952d92456975?w=400&q=80' },
+    { id: 'f6', ta: 'குடல் வருவல்', en: 'Intestine Fry', price: 120, img: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&q=80' },
+  ]
+};
+
+// =============================================
+// CART — using localStorage for persistence
+// =============================================
+let cart = JSON.parse(localStorage.getItem('pandianCart') || '[]');
+
+function saveCart() {
+  localStorage.setItem('pandianCart', JSON.stringify(cart));
+  updateCartBadge();
+}
+
+function updateCartBadge() {
+  const total = cart.reduce((sum, i) => sum + i.qty, 0);
+  document.getElementById('cartBadge').textContent = total;
+  document.getElementById('cartBadgeMob').textContent = total;
+}
+
+// =============================================
+// RENDER MENU
+// =============================================
+function renderMenu() {
+  renderCategory('tiffin-grid', menuData.tiffin);
+  renderCategory('gravy-grid', menuData.gravy);
+  renderCategory('fry-grid', menuData.fry);
+}
+
+function renderCategory(gridId, items) {
+  const grid = document.getElementById(gridId);
+  if (!grid) return;
+  grid.innerHTML = items.map(item => {
+    const inCart = cart.find(c => c.id === item.id);
+    const btnClass = inCart ? 'add-btn added' : 'add-btn';
+    const btnText = inCart ? `✓ In Cart (${inCart.qty})` : '+ Add';
+    return `
+      <div class="food-card" id="card-${item.id}">
+        <img class="food-card-img" src="${item.img}" alt="${item.en}"
+          onerror="this.src='https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=400&q=80'" />
+        <div class="food-card-body">
+          <div class="food-name-ta">${item.ta}</div>
+          <div class="food-name-en">${item.en}</div>
+        </div>
+        <div class="food-card-footer">
+          <span class="food-price">₹${item.price}</span>
+          <button class="${btnClass}" id="btn-${item.id}" onclick="addToCart('${item.id}')">
+            ${btnText}
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// =============================================
+// ADD TO CART
+// =============================================
+function addToCart(itemId) {
+  // Find item across all categories
+  const allItems = [...menuData.tiffin, ...menuData.gravy, ...menuData.fry];
+  const item = allItems.find(i => i.id === itemId);
+  if (!item) return;
+
+  const existing = cart.find(c => c.id === itemId);
+  if (existing) {
+    existing.qty += 1;
+    showToast(`${item.ta} qty updated: ${existing.qty}`);
+  } else {
+    cart.push({ ...item, qty: 1 });
+    showToast(`✓ ${item.ta} added to cart!`);
+  }
+
+  saveCart();
+  // Update button in menu
+  const btn = document.getElementById(`btn-${itemId}`);
+  if (btn) {
+    const updated = cart.find(c => c.id === itemId);
+    btn.className = 'add-btn added';
+    btn.textContent = `✓ In Cart (${updated.qty})`;
+  }
+}
+
+// =============================================
+// RENDER CART
+// =============================================
+function renderCart() {
+  const empty = document.getElementById('cartEmpty');
+  const items = document.getElementById('cartItems');
+  const tbody = document.getElementById('cartTableBody');
+
+  if (cart.length === 0) {
+    empty.style.display = 'block';
+    items.style.display = 'none';
+    return;
+  }
+
+  empty.style.display = 'none';
+  items.style.display = 'block';
+
+  tbody.innerHTML = cart.map(item => `
+    <tr>
+      <td><strong>${item.ta}</strong><br><small style="color:#8b4513">${item.en}</small></td>
+      <td>₹${item.price}</td>
+      <td>
+        <div class="qty-controls">
+          <button class="qty-btn" onclick="changeQty('${item.id}', -1)">−</button>
+          <span class="qty-value">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+        </div>
+      </td>
+      <td><strong>₹${item.price * item.qty}</strong></td>
+      <td><button class="remove-btn" onclick="removeItem('${item.id}')" title="Remove">🗑️</button></td>
+    </tr>
+  `).join('');
+
+  const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+  const gst = Math.round(subtotal * 0.05);
+  const total = subtotal + gst;
+
+  document.getElementById('cartSubtotal').textContent = `₹${subtotal}`;
+  document.getElementById('cartGST').textContent = `₹${gst}`;
+  document.getElementById('cartTotal').textContent = `₹${total}`;
+}
+
+function changeQty(itemId, delta) {
+  const item = cart.find(c => c.id === itemId);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) {
+    cart = cart.filter(c => c.id !== itemId);
+    showToast('Item removed from cart');
+  }
+  saveCart();
+  renderCart();
+  // Refresh button state in menu
+  const btn = document.getElementById(`btn-${itemId}`);
+  if (btn) {
+    const still = cart.find(c => c.id === itemId);
+    if (still) {
+      btn.className = 'add-btn added';
+      btn.textContent = `✓ In Cart (${still.qty})`;
+    } else {
+      btn.className = 'add-btn';
+      btn.textContent = '+ Add';
+    }
+  }
+}
+
+function removeItem(itemId) {
+  const item = cart.find(c => c.id === itemId);
+  if (item) showToast(`${item.ta} removed`);
+  cart = cart.filter(c => c.id !== itemId);
+  saveCart();
+  renderCart();
+  const btn = document.getElementById(`btn-${itemId}`);
+  if (btn) { btn.className = 'add-btn'; btn.textContent = '+ Add'; }
+}
+
+function clearCart() {
+  cart = [];
+  saveCart();
+  renderCart();
+  // Reset all buttons
+  document.querySelectorAll('.add-btn.added').forEach(btn => {
+    btn.className = 'add-btn';
+    btn.textContent = '+ Add';
+  });
+  showToast('Cart cleared!');
+}
+
+// =============================================
+// RENDER BILL
+// =============================================
+function renderBill() {
+  const empty = document.getElementById('billEmpty');
+  const content = document.getElementById('billContent');
+  const tbody = document.getElementById('billTableBody');
+
+  if (cart.length === 0) {
+    empty.style.display = 'block';
+    content.style.display = 'none';
+    return;
+  }
+
+  empty.style.display = 'none';
+  content.style.display = 'block';
+
+  // Date & Time
+  const now = new Date();
+  document.getElementById('billDate').textContent = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+  document.getElementById('billTime').textContent = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+
+  tbody.innerHTML = cart.map(item => `
+    <tr>
+      <td>${item.ta} <span style="font-size:0.75rem;color:#888">(${item.en})</span></td>
+      <td style="text-align:right">${item.qty}</td>
+      <td style="text-align:right">₹${item.price}</td>
+      <td style="text-align:right"><strong>₹${item.price * item.qty}</strong></td>
+    </tr>
+  `).join('');
+
+  const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+  const gst = Math.round(subtotal * 0.05);
+  const grand = subtotal + gst;
+
+  document.getElementById('billSubtotal').textContent = `₹${subtotal}`;
+  document.getElementById('billGST').textContent = `₹${gst}`;
+  document.getElementById('billGrand').textContent = `₹${grand}`;
+}
+
+function printBill() {
+  window.print();
+}
+
+// =============================================
+// PAGE NAVIGATION
+// =============================================
+function showPage(page) {
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+
+  // Show selected page
+  const target = document.getElementById(`page-${page}`);
+  if (target) target.classList.add('active');
+
+  // Highlight nav link
+  document.querySelectorAll('.nav-link').forEach(l => {
+    if (l.getAttribute('href') === `#${page}`) l.classList.add('active');
+  });
+
+  // Run page-specific renders
+  if (page === 'menu') renderMenu();
+  if (page === 'cart') renderCart();
+  if (page === 'bill') renderBill();
+
+  // Scroll to top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// =============================================
+// TOAST NOTIFICATION
+// =============================================
+let toastTimer;
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+// =============================================
+// MOBILE MENU TOGGLE
+// =============================================
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  menu.classList.toggle('open');
+}
+
+// =============================================
+// INIT
+// =============================================
+document.addEventListener('DOMContentLoaded', () => {
+  updateCartBadge();
+  // Handle nav clicks via showPage
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        e.preventDefault();
+        showPage(href.slice(1));
+      }
+    });
+  });
+});
+
+</script>
+</body>
+</html>
