@@ -682,14 +682,14 @@ body {
         </div>
       </div>
       <div class="popular-card" onclick="showPage('menu')">
-        <img src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=400&q=80" alt="Chicken Curry" />
+        <img src="https://www.whiskaffair.com/wp-content/uploads/2021/01/Chicken-Masala-2-1-1.jpg" alt="Chicken Curry" />
         <div class="popular-info">
           <h4>சிக்கன் குழம்பு</h4>
           <span>Chicken Curry</span>
         </div>
       </div>
       <div class="popular-card" onclick="showPage('menu')">
-        <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=400&q=80" alt="Kothu Parotta" />
+        <img src="https://www.licious.in/blog/wp-content/uploads/2022/12/Shutterstock_1432403939.jpg" alt="Kothu Parotta" />
         <div class="popular-info">
           <h4>கொத்து பரோட்டா</h4>
           <span>Kothu Parotta</span>
@@ -708,6 +708,18 @@ body {
   </div>
 
   <div class="menu-container">
+
+    <!-- CATEGORY: IDLI / DOSA -->
+    <div class="menu-category">
+      <div class="cat-header">
+        <span class="cat-icon">🥞</span>
+        <div>
+          <h3>இட்லி / தோசை — Idli & Dosa</h3>
+          <p>Morning &amp; Breakfast Specials</p>
+        </div>
+      </div>
+      <div class="items-grid" id="idlidosa-grid"></div>
+    </div>
 
     <!-- CATEGORY: TIFFIN -->
     <div class="menu-category">
@@ -874,29 +886,46 @@ body {
 // MENU DATA — All items with Tamil & English
 // =============================================
 const menuData = {
+  // ── இட்லி / Idli & Dosa Specials ──
+  idlidosa: [
+    { id: 'id1', ta: 'இட்லி', en: 'Idli', price: 10, img: 'https://shwetainthekitchen.com/wp-content/uploads/2022/01/Idli.jpg' },
+    { id: 'id2', ta: 'தோசை', en: 'Plain Dosa', price: 20, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1wvksRgooQVhczFvZqdjSoZd6lbWVdtVlRQ&s' },
+    { id: 'id3', ta: 'முட்டை தோசை', en: 'Egg Dosa (Mutta Dosa)', price: 35, img: 'https://www.richtaste.org/wp-content/uploads/2018/11/Egg-dosa-recipe.jpg' },
+    { id: 'id4', ta: 'வெங்காய ரோஸ்ட்', en: 'Onion Roast Dosa', price: 40, img: 'https://rakskitchen.net/wp-content/uploads/2013/03/8527219504_0ddb2cde6f_z.jpg' },
+    { id: 'id5', ta: 'சேலம் ஸ்பெஷல் தோசை', en: 'Salem Special Dosa', price: 55, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRu8uxRytWmQjaYAII_UsOVGes12Qo9qXGiyQ&s' },
+    // { id: 'id6', ta: 'போண்டா', en: 'Bonda', price: 15, img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Mysore_Bonda.jpg/640px-Mysore_Bonda.jpg' },
+  ],
+
+  // ── டிபன் / Tiffin ──
   tiffin: [
-    { id: 't1', ta: 'பரோட்டா', en: 'Parotta', price: 15, img: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80' },
-    { id: 't2', ta: 'வீச்சு பரோட்டா', en: 'Veechu Parotta', price: 18, img: 'https://images.unsplash.com/photo-1574484284002-952d92456975?w=400&q=80' },
-    { id: 't3', ta: 'கொத்து பரோட்டா', en: 'Kothu Parotta', price: 70, img: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=400&q=80' },
-    { id: 't4', ta: 'சில்லி பரோட்டா', en: 'Chilli Parotta', price: 80, img: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=400&q=80' },
-    { id: 't5', ta: 'சப்பாத்தி', en: 'Chapati', price: 12, img: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=400&q=80' },
+    { id: 't1', ta: 'பரோட்டா', en: 'Parotta', price: 15, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxliDWiOTe64peQHkxdDoZxqQ0KQgjuTDz9w&s' },
+    { id: 't2', ta: 'வீச்சு பரோட்டா', en: 'Veechu Parotta', price: 18, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2yYFxVatiqn9e7BXgh2OMi-NT27bHDN3HPw&s' },
+    { id: 't3', ta: 'கொத்து பரோட்டா', en: 'Kothu Parotta', price: 70, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyx0bLwc7jJ1eQYPwQyb0PlkjJy7qzwErTNA&s' },
+    { id: 't4', ta: 'சில்லி பரோட்டா', en: 'Chilli Parotta', price: 80, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCBQHyZ9-o2dm_qTzXrLPob9viRIAgeLK2Hw&s' },
+    { id: 't5', ta: 'சப்பாத்தி', en: 'Chapati', price: 12, img: 'https://static.toiimg.com/thumb/61203720.cms?imgsize=670417&width=800&height=800' },
     { id: 't6', ta: 'நூடுல்ஸ்', en: 'Noodles', price: 65, img: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&q=80' },
     { id: 't7', ta: 'ஃப்ரைட் ரைஸ்', en: 'Fried Rice', price: 70, img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400&q=80' },
   ],
+
+  // ── Non-Veg Gravy ──
   gravy: [
-    { id: 'g1', ta: 'சிக்கன் குழம்பு', en: 'Chicken Curry', price: 120, img: 'https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=400&q=80' },
-    { id: 'g2', ta: 'மட்டன் குழம்பு', en: 'Mutton Curry', price: 160, img: 'https://images.unsplash.com/photo-1545247181-516773cae754?w=400&q=80' },
-    { id: 'g3', ta: 'நாட்டுக் கோழி குழம்பு', en: 'Country Chicken Curry', price: 150, img: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=400&q=80' },
-    { id: 'g4', ta: 'மீன் குழம்பு', en: 'Fish Curry', price: 130, img: 'https://images.unsplash.com/photo-1574500873202-c8eeefce0f4e?w=400&q=80' },
-    { id: 'g5', ta: 'சிக்கன் சால்னா', en: 'Chicken Salna', price: 110, img: 'https://images.unsplash.com/photo-1548943487-a2e4e43b4853?w=400&q=80' },
+    { id: 'g1', ta: 'சிக்கன் குழம்பு', en: 'Chicken Curry', price: 120, img: 'https://i.ytimg.com/vi/T4GJmPkAKDQ/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBtr6ZqX5uuSUa8c2gogKsWkXwtzQ' },
+    { id: 'g2', ta: 'மட்டன் குழம்பு', en: 'Mutton Curry', price: 160, img: 'https://images.herzindagi.info/image/2023/May/mutton-curry-village-style-without-coconut.jpg' },
+    { id: 'g3', ta: 'நாட்டுக் கோழி குழம்பு', en: 'Country Chicken Curry', price: 150, img: 'https://images.timesnownews.com/thumb/msid-118350957,width-1280,height-720,resizemode-75/118350957.jpg' },
+    { id: 'g4', ta: 'மீன் குழம்பு', en: 'Fish Curry', price: 130, img: 'https://i.ytimg.com/vi/-kPEvUSZkEM/maxresdefault.jpg' },
+    { id: 'g5', ta: 'சிக்கன் சால்னா', en: 'Chicken Salna', price: 110, img: 'https://www.whiskaffair.com/wp-content/uploads/2021/11/Chicken-Salna-2-3.jpg' },
+    { id: 'g6', ta: 'முட்டை குழம்பு', en: 'Egg Curry', price: 80, img: 'https://i.ytimg.com/vi/G8QiAaTD-aM/maxresdefault.jpg' },
   ],
+
+  // ── Non-Veg Fry / Varuval ──
   fry: [
-    { id: 'f1', ta: 'சிக்கன் வருவல்', en: 'Chicken Fry', price: 140, img: 'https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=400&q=80' },
-    { id: 'f2', ta: 'மட்டன் வருவல்', en: 'Mutton Fry', price: 180, img: 'https://images.unsplash.com/photo-1610057099431-d73a1c9d2f2f?w=400&q=80' },
-    { id: 'f3', ta: 'நாட்டுக் கோழி வருவல்', en: 'Country Chicken Fry', price: 170, img: 'https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=400&q=80' },
-    { id: 'f4', ta: 'மீன் வறுவல்', en: 'Fish Fry', price: 150, img: 'https://images.unsplash.com/photo-1559847844-5315695dadae?w=400&q=80' },
-    { id: 'f5', ta: 'கல்லீரல் வருவல்', en: 'Liver Fry', price: 130, img: 'https://images.unsplash.com/photo-1574484284002-952d92456975?w=400&q=80' },
-    { id: 'f6', ta: 'குடல் வருவல்', en: 'Intestine Fry', price: 120, img: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&q=80' },
+    { id: 'f1', ta: 'சிக்கன் வருவல்', en: 'Chicken Fry', price: 140, img: 'https://i0.wp.com/gomathirecipes.com/wp-content/uploads/2021/10/chettinad-chicken-dry-chicken-fry-recipe.jpg?resize=500%2C500&ssl=1' },
+    { id: 'f2', ta: 'மட்டன் வருவல்', en: 'Mutton Fry', price: 180, img: 'https://i.ytimg.com/vi/JzMz7wdUmxA/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBnZbs9hU_NGFVO6FpigTOdKxxoYw' },
+    { id: 'f3', ta: 'நாட்டுக் கோழி வருவல்', en: 'Country Chicken Fry', price: 170, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZE6SR3yw6XTt_WUqmFIhtnjppW_gjpX6AxQ&s' },
+    { id: 'f4', ta: 'மீன் வறுவல்', en: 'Fish Fry', price: 150, img: 'https://i.ytimg.com/vi/aMpdKEmqmiY/sddefault.jpg' },
+    { id: 'f5', ta: 'கல்லீரல் வருவல்', en: 'Liver Fry', price: 130, img: 'https://i.ytimg.com/vi/pRcWyksFRIU/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCB3VqNtFnzgJnlymn5S9XCbgx7mQ' },
+    { id: 'f6', ta: 'குடல் வருவல்', en: 'Intestine Fry', price: 120, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3rh-3qTkrMeYi3tHkqkaxeEfHKVvQ6zJUkg&s' },
+    { id: 'f7', ta: 'முட்டை வருவல்', en: 'Egg Fry', price: 60, img: 'https://i.ytimg.com/vi/VRAXfhZes9c/maxresdefault.jpg' },
   ]
 };
 
@@ -920,6 +949,7 @@ function updateCartBadge() {
 // RENDER MENU
 // =============================================
 function renderMenu() {
+  renderCategory('idlidosa-grid', menuData.idlidosa);
   renderCategory('tiffin-grid', menuData.tiffin);
   renderCategory('gravy-grid', menuData.gravy);
   renderCategory('fry-grid', menuData.fry);
@@ -956,7 +986,7 @@ function renderCategory(gridId, items) {
 // =============================================
 function addToCart(itemId) {
   // Find item across all categories
-  const allItems = [...menuData.tiffin, ...menuData.gravy, ...menuData.fry];
+  const allItems = [...menuData.idlidosa, ...menuData.tiffin, ...menuData.gravy, ...menuData.fry];
   const item = allItems.find(i => i.id === itemId);
   if (!item) return;
 
@@ -1177,3 +1207,4 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 </body>
 </html>
+
